@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Video Task Instructions</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      max-width: 720px; margin: 0 auto; padding: 24px 16px 48px;
+      line-height: 1.65; background: #0E1116; color: #e8e8e8;
+      -webkit-user-select: none; -moz-user-select: none; -ms-user-select: none; user-select: none;
+    }
+    .section { background: #161B22; border: 1px solid #263040; border-radius: 12px; padding: 20px 24px; margin-bottom: 16px; }
+    .label {
+      display: inline-block; background: #6C8CFF; color: #000; font-weight: 700;
+      font-size: 0.95rem; padding: 4px 12px; border-radius: 4px; margin-bottom: 12px;
+      text-transform: uppercase; letter-spacing: 0.03em;
+    }
+    .keywords { list-style: none; padding: 0; }
+    .keywords li { font-size: 1.15rem; padding: 6px 0; border-bottom: 1px solid #263040; font-weight: 500; }
+    .keywords li:last-child { border-bottom: none; }
+    .thumb-wrap { margin-top: 12px; border-radius: 10px; overflow: hidden; border: 2px solid #263040; display: inline-block; max-width: 750px; }
+    .thumb-wrap img { display: block; max-width: 100%; height: auto; pointer-events: none; }
+    .channel-name { margin-top: 10px; font-size: 1rem; color: #ccc; }
+    .channel-name strong { color: #fff; }
+    .steps { counter-reset: step; list-style: none; padding: 0; }
+    .steps li {
+      counter-increment: step; position: relative; padding: 12px 0 12px 48px;
+      border-bottom: 1px solid #263040; font-size: 1rem;
+    }
+    .steps li:last-child { border-bottom: none; }
+    .steps li::before {
+      content: counter(step); position: absolute; left: 0; top: 12px;
+      width: 32px; height: 32px; background: #6C8CFF; color: #000;
+      font-weight: 700; font-size: 0.95rem; border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .val {
+      display: inline-block; background: rgba(108,140,255,0.13);
+      border: 1px solid rgba(108,140,255,0.4); color: #6C8CFF;
+      font-weight: 700; padding: 1px 8px; border-radius: 4px;
+      font-family: "SF Mono", "Fira Code", monospace;
+    }
+    .meta { font-size: 0.8rem; color: #555; margin-top: 20px; text-align: center; }
+    .warning {
+      background: rgba(240,97,109,0.14); border: 1px solid rgba(240,97,109,0.45); border-radius: 8px;
+      padding: 12px 16px; margin-top: 12px; font-size: 0.9rem; color: #F0616D;
+    }
+  </style>
+</head>
+<body oncontextmenu="return false" onselectstart="return false" ondragstart="return false">
+  <div id="content">
+    <div class="section">
+      <span class="label">Search for this keyword on YouTube:</span>
+      <ul class="keywords">
+        <li>how to play gta 6 on mobile</li>
+      </ul>
+    </div>
+    <div class="section">
+      <span class="label">Look for this thumbnail in the search results:</span>
+      <div class="thumb-wrap">
+        <img
+          src="https://neetud252-create.github.io/vpn-task/gta6.png"
+          alt="GTA 6 on Mobile video thumbnail"
+          loading="lazy"
+          onerror="this.style.display='none'; this.parentElement.innerHTML='<span style=\'display:block;padding:40px 20px;color:#64748b;font-size:0.85rem;text-align:center;\'>Thumbnail not found · gta6.png</span>';"
+        />
+      </div>
+      <p class="channel-name">YT Channel: <strong>Mr. Voss</strong></p>
+    </div>
+    <div class="section">
+      <span class="label">Instructions:</span>
+      <ol class="steps">
+        <li>Search for the keyword above on <strong>YouTube</strong>.</li>
+        <li>Find the video with the thumbnail shown above from <strong>Mr. Voss</strong> and click it.</li>
+        <li>Right-click on the video player and enable <strong>“Stats for nerds”</strong> before pressing play.</li>
+        <li>Watch the video <strong>2 times</strong> to complete <span class="val">4 minutes</span> watch time.</li>
+        <li>Upload all required screenshots as proof.</li>
+      </ol>
+      <div class="warning">&#9888; If your total watch time is under 4 minutes, you will not be paid.</div>
+    </div>
+    <p class="meta">How to Play GTA 6 on Mobile ✅ Step-by-Step Guide &#183; Mr. Voss</p>
+  </div>
+  <script>
+    document.addEventListener("copy",function(e){e.preventDefault();});
+    document.addEventListener("keydown",function(e){
+      var ctrl=navigator.platform.toUpperCase().includes("MAC")?e.metaKey:e.ctrlKey;
+      if(ctrl&&["c","x","a"].includes(e.key.toLowerCase()))e.preventDefault();
+    });
+  </script>
+</body>
+</html>
