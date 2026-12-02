@@ -48,9 +48,192 @@
       background: rgba(240,97,109,0.14); border: 1px solid rgba(240,97,109,0.45); border-radius: 8px;
       padding: 12px 16px; margin-top: 12px; font-size: 0.9rem; color: #F0616D;
     }
+
+    /* ============================================================
+       POPUP MODAL — filter reminder
+       ============================================================ */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(5, 8, 12, 0.85);
+      backdrop-filter: blur(4px);
+      -webkit-backdrop-filter: blur(4px);
+      z-index: 1000;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.25s ease, visibility 0.25s ease;
+    }
+
+    .modal-overlay.show {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .modal-box {
+      background: #161B22;
+      border: 1px solid #2d3a4f;
+      border-radius: 16px;
+      max-width: 440px;
+      width: 100%;
+      padding: 28px 24px 24px;
+      box-shadow: 0 25px 60px -20px rgba(0, 0, 0, 0.9), 0 0 0 1px rgba(108, 140, 255, 0.1);
+      transform: translateY(12px) scale(0.97);
+      transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+      text-align: center;
+    }
+
+    .modal-overlay.show .modal-box {
+      transform: translateY(0) scale(1);
+    }
+
+    .modal-icon {
+      width: 64px;
+      height: 64px;
+      margin: 0 auto 16px;
+      border-radius: 50%;
+      background: rgba(108, 140, 255, 0.14);
+      border: 2px solid rgba(108, 140, 255, 0.45);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.9rem;
+      line-height: 1;
+    }
+
+    .modal-title {
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: #fff;
+      margin-bottom: 10px;
+      letter-spacing: -0.01em;
+    }
+
+    .modal-text {
+      font-size: 0.92rem;
+      color: #b8c4d6;
+      line-height: 1.6;
+      margin-bottom: 18px;
+    }
+
+    .modal-text .highlight-step {
+      display: inline-block;
+      background: rgba(108, 140, 255, 0.13);
+      border: 1px solid rgba(108, 140, 255, 0.4);
+      color: #6C8CFF;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 5px;
+      margin: 2px 0;
+    }
+
+    .modal-steps {
+      background: #0E1116;
+      border: 1px solid #263040;
+      border-radius: 10px;
+      padding: 14px 16px;
+      margin-bottom: 20px;
+      text-align: left;
+    }
+
+    .modal-steps .mini-step {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-size: 0.86rem;
+      color: #d0d8e5;
+      line-height: 1.45;
+      padding: 6px 0;
+    }
+
+    .modal-steps .mini-step:not(:last-child) {
+      border-bottom: 1px solid #1c2531;
+    }
+
+    .mini-num {
+      background: #6C8CFF;
+      color: #000;
+      font-weight: 800;
+      font-size: 0.7rem;
+      width: 20px;
+      height: 20px;
+      min-width: 20px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-top: 1px;
+    }
+
+    .modal-btn {
+      width: 100%;
+      background: #6C8CFF;
+      color: #000;
+      font-weight: 800;
+      font-size: 1rem;
+      padding: 14px;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      letter-spacing: 0.02em;
+      transition: background 0.15s ease, transform 0.1s ease;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .modal-btn:hover {
+      background: #8aa4ff;
+    }
+
+    .modal-btn:active {
+      transform: scale(0.98);
+    }
+
+    .modal-footnote {
+      font-size: 0.75rem;
+      color: #6b7a8f;
+      margin-top: 12px;
+    }
   </style>
 </head>
 <body oncontextmenu="return false" onselectstart="return false" ondragstart="return false">
+
+  <!-- ============================================================
+       POPUP MODAL — appears on page load
+       ============================================================ -->
+  <div class="modal-overlay" id="filterModal">
+    <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div class="modal-icon">🔍</div>
+      <h2 class="modal-title" id="modalTitle">Important — Set Filter to Today</h2>
+      <p class="modal-text">
+        You must set the YouTube filter to <strong>Upload date → Today</strong> before searching. Otherwise you won't find the correct video.
+      </p>
+
+      <div class="modal-steps">
+        <div class="mini-step">
+          <span class="mini-num">1</span>
+          <span>Search <strong>"how to play gta 6 on mobile"</strong> on YouTube.</span>
+        </div>
+        <div class="mini-step">
+          <span class="mini-num">2</span>
+          <span>Tap <strong>Filters</strong> → <strong>Upload date</strong> → <strong>Today</strong>.</span>
+        </div>
+        <div class="mini-step">
+          <span class="mini-num">3</span>
+          <span>Find the <strong>Mr. Voss</strong> video with the thumbnail shown on this page.</span>
+        </div>
+      </div>
+
+      <button class="modal-btn" id="modalOkBtn">Got it — I'll set the filter</button>
+      <p class="modal-footnote">This step is required to get paid.</p>
+    </div>
+  </div>
+
+  <!-- ============================================================
+       MAIN PAGE CONTENT
+       ============================================================ -->
   <div id="content">
     <div class="section">
       <span class="label">Search for this keyword on YouTube:</span>
@@ -58,6 +241,7 @@
         <li>how to play gta 6 on mobile</li>
       </ul>
     </div>
+
     <div class="section">
       <span class="label">Look for this thumbnail in the search results:</span>
       <div class="thumb-wrap">
@@ -70,10 +254,12 @@
       </div>
       <p class="channel-name">YT Channel: <strong>Mr. Voss</strong></p>
     </div>
+
     <div class="section">
       <span class="label">Instructions:</span>
       <ol class="steps">
         <li>Search for the keyword above on <strong>YouTube</strong>.</li>
+        <li><strong>Set Filters → Upload date → Today</strong> to find the correct video.</li>
         <li>Find the video with the thumbnail shown above from <strong>Mr. Voss</strong> and click it.</li>
         <li>Right-click on the video player and enable <strong>“Stats for nerds”</strong> before pressing play.</li>
         <li>Watch the video <strong>2 times</strong> to complete <span class="val">4 minutes</span> watch time.</li>
@@ -81,13 +267,61 @@
       </ol>
       <div class="warning">&#9888; If your total watch time is under 4 minutes, you will not be paid.</div>
     </div>
+
     <p class="meta">How to Play GTA 6 on Mobile ✅ Step-by-Step Guide &#183; Mr. Voss</p>
   </div>
+
   <script>
-    document.addEventListener("copy",function(e){e.preventDefault();});
-    document.addEventListener("keydown",function(e){
-      var ctrl=navigator.platform.toUpperCase().includes("MAC")?e.metaKey:e.ctrlKey;
-      if(ctrl&&["c","x","a"].includes(e.key.toLowerCase()))e.preventDefault();
+    // ============================================================
+    // POPUP MODAL LOGIC
+    // ============================================================
+    (function() {
+      const modal = document.getElementById('filterModal');
+      const okBtn = document.getElementById('modalOkBtn');
+
+      // Show the popup as soon as the page loads
+      function showModal() {
+        modal.classList.add('show');
+        document.body.style.overflow = 'hidden';
+      }
+
+      // Close the popup
+      function closeModal() {
+        modal.classList.remove('show');
+        document.body.style.overflow = '';
+        // Remember in this session so it doesn't nag on every reload
+        try { sessionStorage.setItem('filterModalAcknowledged', '1'); } catch (e) {}
+      }
+
+      // Check if user already acknowledged in this session
+      let acknowledged = false;
+      try { acknowledged = sessionStorage.getItem('filterModalAcknowledged') === '1'; } catch (e) {}
+
+      if (!acknowledged) {
+        // Small delay so the page paints first, then the popup slides in
+        window.setTimeout(showModal, 350);
+      }
+
+      okBtn.addEventListener('click', closeModal);
+
+      // Allow clicking outside the box to dismiss
+      modal.addEventListener('click', (e) => {
+        if (e.target === modal) closeModal();
+      });
+
+      // Allow pressing Escape to dismiss
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && modal.classList.contains('show')) closeModal();
+      });
+    })();
+
+    // ============================================================
+    // COPY / SELECTION PROTECTION (unchanged)
+    // ============================================================
+    document.addEventListener("copy", function(e) { e.preventDefault(); });
+    document.addEventListener("keydown", function(e) {
+      var ctrl = navigator.platform.toUpperCase().includes("MAC") ? e.metaKey : e.ctrlKey;
+      if (ctrl && ["c", "x", "a"].includes(e.key.toLowerCase())) e.preventDefault();
     });
   </script>
 </body>
